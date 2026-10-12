@@ -1,0 +1,67 @@
+---
+// Line-art icons for the "Our Core Values" list on the Our Story page.
+// White linework inside a powder-blue ring, on the black page background.
+// Add a new icon by adding a key to `paths` and using that key in
+// `story.values` in site.config.ts.
+interface Props {
+  name: 'cross' | 'heart' | 'cup' | 'hourglass' | 'smile' | 'home-heart';
+}
+const { name } = Astro.props;
+---
+<span class="value-icon" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+       stroke-linecap="round" stroke-linejoin="round">
+    {name === 'cross' && (
+      <path d="M12 3v18M7 8h10" />
+    )}
+    {name === 'heart' && (
+      <path d="M12 19.5s-7.5-4.6-7.5-10.1A4.1 4.1 0 0 1 12 7.1a4.1 4.1 0 0 1 7.5 2.3c0 5.5-7.5 10.1-7.5 10.1z" />
+    )}
+    {name === 'cup' && (
+      <>
+        <path d="M4.5 10h11v4.5a4.5 4.5 0 0 1-4.5 4.5H9a4.5 4.5 0 0 1-4.5-4.5z" />
+        <path d="M15.5 11.5h1.25a2.25 2.25 0 0 1 0 4.5H15.2" />
+        <path d="M8 3.8c-.7.9-.7 1.9 0 2.8M11.5 3.8c-.7.9-.7 1.9 0 2.8" />
+      </>
+    )}
+    {name === 'hourglass' && (
+      <>
+        <path d="M6.5 3.5h11M6.5 20.5h11" />
+        <path d="M8 3.5c0 4 4 5.5 4 8.5s-4 4.5-4 8.5M16 3.5c0 4-4 5.5-4 8.5s4 4.5 4 8.5" />
+        <path d="M9.6 18.6 12 16.4l2.4 2.2" />
+      </>
+    )}
+    {name === 'smile' && (
+      <>
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M8.4 14.2a4.6 4.6 0 0 0 7.2 0" />
+        <circle cx="9.2" cy="9.9" r="0.4" fill="currentColor" stroke-width="1.4" />
+        <circle cx="14.8" cy="9.9" r="0.4" fill="currentColor" stroke-width="1.4" />
+      </>
+    )}
+    {name === 'home-heart' && (
+      <>
+        <path d="M3.5 11.2 12 4l8.5 7.2" />
+        <path d="M5.8 9.4V20h12.4V9.4" />
+        <path d="M12 18s-3.5-2.1-3.5-4.5a1.75 1.75 0 0 1 3.5-.8 1.75 1.75 0 0 1 3.5.8C15.5 15.9 12 18 12 18z"
+              fill="currentColor" stroke-width="1" />
+      </>
+    )}
+  </svg>
+</span>
+
+<style>
+  .value-icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 999px;
+    border: 2px solid var(--blue);
+    background: var(--bg);
+    color: #ffffff;
+  }
+  .value-icon svg { width: 2rem; height: 2rem; display: block; }
+</style>
