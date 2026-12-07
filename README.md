@@ -71,7 +71,7 @@ every table these fields:
 | `Collection`   | Single line      | Series label shown in script above the name, e.g. `Flavor Reveal #2` (optional) |
 | `Roast`        | Single line      | `Light`, `Medium`, or `Dark` — shows a label + filled bean pips (optional) |
 | `Description`  | Long text        | Short description shown under the name             |
-| `Release Date` | Single line TEXT | Free-text label, e.g. `Coming Fall 2026`. Use a **text** field, not a Date field (optional) |
+| `Release Date` | Single line TEXT | Free-text label, e.g. `Coming 20XX`. Use a **text** field, not a Date field (optional) |
 | `Price`        | Currency or text | `4.50` shows as `$4.50`; free text shows as typed. Leave blank for coming-soon items |
 | `Photo`/`Image`| Attachment       | One image per drink — see the aspect-ratio notes below for Beans/Syrups |
 | `Order`        | Number           | Lower numbers first (fallback ordering)            |

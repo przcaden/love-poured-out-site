@@ -69,7 +69,7 @@ const menuSchema = z.object({
   price: z.string().default(''),
   roast: z.string().default(''),        // "Light" | "Medium" | "Dark" (free text ok)
   collection: z.string().default(''),   // e.g. "Flavor Reveal #2" — a series label
-  releaseDate: z.string().default(''),  // free-text label, e.g. "Coming Fall 2026"
+  releaseDate: z.string().default(''),  // free-text label, e.g. "Coming 20XX"
   order: z.number().default(0),
   available: z.boolean().default(true),
   seasonal: z.boolean().default(false),
@@ -183,7 +183,7 @@ async function loadFromAirtable(table: string): Promise<MenuEntry[]> {
       price: f.Price != null ? String(f.Price) : '',
       // New columns. Use single-line TEXT fields in Airtable so the owner types
       // exactly what should appear: Roast = "Light"/"Medium"/"Dark",
-      // Collection = a series name, "Release Date" = a label like "Coming Fall 2026"
+      // Collection = a series name, "Release Date" = a label like "Coming 20XX"
       // (a plain-text field, NOT a Date field — a Date field would print an ISO string).
       roast: f.Roast ? String(f.Roast) : '',
       collection: f.Collection ? String(f.Collection) : '',
